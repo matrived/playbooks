@@ -2,9 +2,9 @@
   "version": "1",
   "model_name": "user.Laren-Agent-Escalation",
   "recipe": "collection.router",
-  "components": ["Qwen3.5-9B-GGUF", "fireworks.kimi-k3"],
+  "components": ["Qwen3.5-9B-GGUF", "tokenlab.DeepSeek-V4.1-Flash"],
   "routing": {
-    "candidates": ["Qwen3.5-9B-GGUF", "fireworks.kimi-k3"],
+    "candidates": ["Qwen3.5-9B-GGUF", "tokenlab.DeepSeek-V4.1-Flash"],
     "default_model": "Qwen3.5-9B-GGUF",
     "rules": [
       {
@@ -16,7 +16,7 @@
             { "metadata": { "key": "escalate", "equals": "true" } }
           ]
         },
-        "route_to": "fireworks.kimi-k3",
+        "route_to": "tokenlab.DeepSeek-V4.1-Flash",
         "outputs": { "reason": "long-or-stalled-conversation" }
       }
     ]

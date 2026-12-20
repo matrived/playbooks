@@ -320,7 +320,7 @@ def cmd_twin(a):
     src, _ = call("GET", f"/models/{a.source}")
     if src.get("recipe") == "cloud" and not a.allow_cloud:
         sys.exit(f"{RED}{a.source} is a cloud model.{RESET} Providers that report prices need no twin; "
-                 "for one that does not (such as Fireworks), add --allow-cloud.")
+                 "for one that does not (such as AMD Token Lab), add --allow-cloud.")
     checkpoints = src.get("checkpoints") or {"main": src.get("checkpoint")}
     body = {"model_name": a.name, "checkpoints": checkpoints, "recipe": src["recipe"],
             "labels": [l for l in src.get("labels", []) if l not in ("custom", "hot", "cloud")]}
